@@ -26,7 +26,7 @@ jobs:
       - run: |
           sudo apt install -y mosquitto-clients
           curl -sSL https://topnews.imtt.qq.com/trpc.pcse.top_news.TopNews/Fetch \
-            | jq '.news[0]' \
+            | jq -c '.news[0]' \
             | mosquitto_pub -h broker.emqx.io -t 'propaganda' -s -r -q 2
 
       - run: |
