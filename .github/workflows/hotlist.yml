@@ -35,7 +35,8 @@ jobs:
       - run: |
           curl -sSL https://topnews.imtt.qq.com/trpc.pcse.top_news.TopNews/Fetch \
             | tee /dev/stderr | jq -r '.news[0] | "## 📣 最高指示 🫵🏻\n\n[\(.title)](\(.url))"' > topnews.md
-      - run: |
+      - if: false
+        run: |
           # identify -list font
           # identify -list policy
           sudo apt update -y
@@ -53,5 +54,4 @@ jobs:
           tag_name: hotlist-${{ steps.date.outputs.dt }}
           body_path: topnews.md
           files: |
-            banner.jpg
             *.json
